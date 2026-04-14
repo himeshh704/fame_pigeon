@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════
+   THE FAME PIGEON | GLOBAL DESIGN SYSTEM (v3)
+   "CRIMSON & NOIR" | GODMODE ARCHITECTURE
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@200;300;400;600&family=Bebas+Neue&display=swap');
+
+:root {
+  --bg-dark: #050505;
+  --bg-darker: #020202;
+  --crimson: #9B0000;
+  --crimson-bright: #FF1A1A;
+  --crimson-glow: rgba(155, 0, 0, 0.4);
+  --text-main: #FFFFFF;
+  --text-dim: #999999;
+  --border: rgba(255, 255, 255, 0.05);
+  
+  --font-head: 'Syne', sans-serif;
+  --font-disp: 'Bebas Neue', cursive;
+  --font-body: 'Inter', sans-serif;
+  
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --transition-fast: 0.3s var(--ease-in-out);
+  --transition-slow: 1s var(--ease-in-out);
+}
+
+/* ──────────────────────────────────────────────────────────
+   1. CORE SCROLL & TEXTURE
+   ──────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+html {
+  scroll-behavior: initial; /* Lenis will handle this */
+  overflow-x: hidden;
+  background: var(--bg-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: var(--bg-dark);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  cursor: none; /* Custom cursor instead */
+}
+
+/* Grain & Noise Layer */
+.noise-overlay {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.05; z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ──────────────────────────────────────────────────────────
+   2. GLOBAL NAVIGATION
+   ──────────────────────────────────────────────────────── */
+#nav-global {
+  position: fixed; top: 0; left: 0; width: 100%;
+  padding: 40px 5vw; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  mix-blend-mode: difference;
+}
+
+.nav-brand {
+  font-family: var(--font-disp);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  text-decoration: none;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.nav-links-global {
+  display: flex; gap: 40px;
+}
+
+.nav-links-global a {
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  color: #fff;
+  opacity: 0.5;
+  transition: var(--transition-fast);
+}
+
+.nav-links-global a:hover,
+.nav-links-global a.active {
+  opacity: 1;
+  color: var(--crimson-bright);
+}
+
+/* ──────────────────────────────────────────────────────────
+   3. CURSOR SYSTEM
+   ──────────────────────────────────────────────────────── */
+#cursor-main {
+  position: fixed; top: 0; left: 0;
+  width: 12px; height: 12px;
+  background: var(--crimson-bright);
+  border-radius: 50%;
+  pointer-events: none; z-index: 10000;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s, background 0.2s;
+}
+
+#cursor-outline {
+  position: fixed; top: 0; left: 0;
+  width: 40px; height: 40px;
+  border: 1px solid var(--crimson-bright);
+  border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.cursor-hover #cursor-main { transform: translate(-50%, -50%) scale(4); opacity: 0.2; }
+.cursor-hover #cursor-outline { transform: translate(-50%, -50%) scale(1.5); background: rgba(255,255,255,0.05); border-color: #fff; }
+
+/* ──────────────────────────────────────────────────────────
+   4. PAGE TRANSITION OVERLAY
+   ──────────────────────────────────────────────────────── */
+.transition-overlay {
+  position: fixed; inset: 0; background: var(--crimson);
+  z-index: 10001; transform: translateY(100%);
+  pointer-events: none;
+}
+
+/* Scanning Line Effect */
+.scanline {
+  position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+  background: rgba(155, 0, 0, 0.2);
+  z-index: 9998; pointer-events: none;
+  animation: scan 4s linear infinite;
+}
+@keyframes scan {
+  from { top: -10%; }
+  to { top: 110%; }
+}
+
+/* Global Ticker */
+.ticker-wrap {
+  position: relative; width: 100%; overflow: hidden;
+  background: var(--bg-darker);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 30px 0;
+  white-space: nowrap;
+}
+.ticker-content {
+  display: inline-block;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.5rem;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--crimson-bright);
+  animation: ticker 30s linear infinite;
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ──────────────────────────────────────────────────────────
+   5. MESH GRADIENT UTILS
+   ──────────────────────────────────────────────────────── */
+.gradient-mesh {
+  position: absolute; inset: 0;
+  background: radial-gradient(at 0% 0%, var(--crimson) 0, transparent 40%),
+              radial-gradient(at 100% 0%, #200 0, transparent 40%),
+              radial-gradient(at 100% 100%, #100 0, transparent 40%),
+              radial-gradient(at 0% 100%, #300 0, transparent 40%);
+  opacity: 0.3;
+  filter: blur(120px);
+  z-index: -1;
+  pointer-events: none;
+  animation: meshFlow 20s infinite alternate ease-in-out;
+}
+
+@keyframes meshFlow {
+  0% { transform: scale(1) translate(0,0); }
+  100% { transform: scale(1.1) translate(2%, 2%); }
+}
+
+/* ──────────────────────────────────────────────────────────
+   6. RESPONSIVE FOUNDATION
+   ──────────────────────────────────────────────────────── */
+.section-full {
+  min-height: 100vh;
+  padding: 10rem 5vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-big {
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .section-full { padding: 8rem 6vw; overflow: hidden; }
+  #nav-global { padding: 25px 6vw; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); }
+  
+  .nav-links-global { 
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background: var(--bg-dark); flex-direction: column; 
+    justify-content: center; align-items: center; 
+    transform: translateY(-100%); transition: transform 0.6s var(--ease-in-out);
+    opacity: 1; display: flex;
+  }
+  
+  .nav-links-global.active { transform: translateY(0); }
+  .nav-links-global a { font-size: 1.5rem; opacity: 1; }
+
+  #cursor-main, #cursor-outline { display: none; }
+  body { cursor: auto; overflow-x: hidden; width: 100%; }
+  
+  .gradient-mesh { opacity: 0.1; filter: blur(80px); animation: none; }
+  
+  h1 { 
+    font-size: clamp(2.2rem, 10vw, 3.5rem) !important; 
+    line-height: 1 !important;
+    word-break: normal;
+    overflow-wrap: normal;
+    white-space: normal;
+  }
+  h2 { 
+    font-size: clamp(1.8rem, 8vw, 2.8rem) !important;
+    word-break: normal;
+  }
+  
+  .ticker-content { font-size: 1rem; }
+}
+
+/* Hamburger Toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column; gap: 6px;
+  cursor: pointer; z-index: 1001;
+}
+.nav-toggle span {
+  width: 30px; height: 2px; background: #fff;
+  transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; }
+}
+

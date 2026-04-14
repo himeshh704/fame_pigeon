@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fame Pigeon | Creative Impact Agency</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        /* Home Specific Styles */
+        .hero-kinetic {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-darker);
+        }
+
+        .kinetic-title {
+            font-family: var(--font-head);
+            font-size: clamp(4rem, 15vw, 15rem);
+            font-weight: 800;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .kinetic-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .kinetic-title .line span {
+            display: block;
+            background: linear-gradient(90deg, #fff, var(--crimson-bright), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero-intro {
+            position: absolute;
+            bottom: 10vh;
+            left: 5vw;
+            max-width: 400px;
+            font-weight: 200;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 5vh;
+            right: 5vw;
+            font-family: var(--font-head);
+            font-size: 0.6rem;
+            letter-spacing: 0.5em;
+            transform: rotate(90deg);
+            transform-origin: right bottom;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div id="cursor-main"></div>
+    <div id="cursor-outline"></div>
+    <div class="transition-overlay"></div>
+
+    <div style="position: fixed; bottom: 40px; left: 5vw; z-index: 1000; font-family: var(--font-disp); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--crimson-bright);">
+        STATUS: SYSTEM_GODMODE_ACTIVE // TFP v3.1
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="nav-global">
+        <a href="index.html" class="nav-brand">TFP🕊️</a>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links-global">
+            <a href="work.html">ARSENAL</a>
+            <a href="services.html">CAPABILITIES</a>
+            <a href="about.html">IDENTITY</a>
+            <a href="contact.html">INITIALIZE</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-kinetic">
+        <div class="gradient-mesh"></div>
+        <div class="container-big">
+            <h1 class="kinetic-title">
+                <span class="line"><span>THE FAME</span></span>
+                <span class="line"><span style="margin-left: 2rem;">PIGEON</span></span>
+            </h1>
+        </div>
+        <div class="hero-intro text-reveal">
+            / IMPACTFUL MEDIA AGENCY <br>
+            Transforming raw visions into high-retention cinematic assets. Disrupting the status quo since 2025.
+        </div>
+        <div class="scroll-hint">SCROLL TO EXPLORE</div>
+    </section>
+
+    <!-- WEB EXPERIENCES (New Section) -->
+    <section class="section-full" style="background: var(--bg-darker); border-top: 1px solid var(--border);">
+        <div class="container-big">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 40px;">
+                <div style="max-width: 600px;">
+                    <span class="text-reveal" style="color: var(--crimson-bright); font-family: var(--font-head); font-weight:800; font-size: 0.8rem; letter-spacing: 0.2em;">/ BEYOND VIDEO</span>
+                    <h2 class="text-reveal" style="font-family: var(--font-head); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 800; margin-top: 2rem; border-left: 10px solid var(--crimson); padding-left: 30px;">
+                        WE BUILD <br> DIGITAL <br> UNIVERZES.
+                    </h2>
+                </div>
+                <div style="max-width: 400px; padding-bottom: 2rem;">
+                    <p class="text-reveal" style="color: var(--text-dim); font-size: 1.1rem; font-weight: 200; line-height: 1.6;">
+                        From immersive boutiques to high-performance agency ecosystems. We don't just "make websites"—we engineer digital destinations that thrive.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT PREVIEW (Identity) -->
+    <section class="section-full" style="background: var(--bg-dark);">
+        <div class="container-big">
+            <div style="max-width: 800px;">
+                <span class="text-reveal" style="color: var(--crimson-bright); font-family: var(--font-head); font-weight:800; font-size: 0.8rem; letter-spacing: 0.2em;">/ OUR PHILOSOPHY</span>
+                <h2 class="text-reveal" style="font-family: var(--font-head); font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; margin-top: 2rem;">"CONTENT WITHOUT RETENTION IS JUST NOISE."</h2>
+                <p class="text-reveal" style="color: var(--text-dim); margin-top: 3rem; font-size: 1.2rem; line-height: 1.8; font-weight: 300;">
+                    We don't just produce videos. We engineer emotional high-points and narrative hooks that keep eyes glued to the screen. 
+                    In an age of infinite scroll, we provide the friction that matters.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker-wrap">
+        <div class="ticker-content">
+            IMPACT &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; DISRUPTION &nbsp; / &nbsp; CINEMATIC &nbsp; / &nbsp; ARCHITECTURE &nbsp; / &nbsp; IMPACT &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; DISRUPTION &nbsp; / &nbsp; CINEMATIC &nbsp; / &nbsp; ARCHITECTURE &nbsp; / &nbsp;
+        </div>
+    </div>
+
+    <section class="section-full" style="background: var(--bg-dark);">
+        <div class="container-big">
+            <div style="max-width: 800px;">
+                <div style="margin-top: 4rem;">
+                    <a href="about.html" class="btn-premium" style="text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.1); padding: 20px 40px; display: inline-block; font-family: var(--font-head); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.2em;">LEARN MORE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GSAP & GLOBAL JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        // Smooth Scroll (Lenis)
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Hero Parallax
+        gsap.to(".kinetic-title", {
+            scrollTrigger: {
+                trigger: ".hero-kinetic",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: -100,
+            opacity: 0,
+            scale: 1.1
+        });
+    </script>
+</body>
+</html>

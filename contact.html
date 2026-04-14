@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize | The Fame Pigeon</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .contact-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-cta {
+            font-family: var(--font-head);
+            font-size: clamp(3rem, 12vw, 15rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+            margin-bottom: 5rem;
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-cta:hover {
+            color: var(--crimson-bright);
+        }
+        .contact-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+        }
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .social-links a {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            width: fit-content;
+        }
+        .social-links a:hover {
+            border-bottom-color: var(--crimson);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div id="cursor-main"></div>
+    <div id="cursor-outline"></div>
+    <div class="transition-overlay"></div>
+
+    <div style="position: fixed; bottom: 40px; left: 5vw; z-index: 1000; font-family: var(--font-disp); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--crimson-bright);">
+        STATUS: SYSTEM_GODMODE_ACTIVE // TFP v3.1
+    </div>
+
+    <nav id="nav-global">
+        <a href="index.html" class="nav-brand">TFP🕊️</a>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links-global">
+            <a href="work.html">ARSENAL</a>
+            <a href="services.html">CAPABILITIES</a>
+            <a href="about.html">IDENTITY</a>
+            <a href="contact.html" class="active">INITIALIZE</a>
+        </div>
+    </nav>
+
+    <main class="section-full">
+        <div class="container-big contact-content">
+            <div style="margin-bottom: 2rem;">
+                <span style="color: var(--crimson-bright); font-family: var(--font-head); font-weight:800; font-size: 0.8rem; letter-spacing: 0.2em;">/ THE INVOCATION</span>
+            </div>
+            
+            <div id="contact-portal">
+                <a href="#" id="ritual-trigger" class="contact-cta interactive-item">
+                    INITIALIZE <br> RITUAL.
+                </a>
+                
+                <form id="contact-form" style="display: none; max-width: 600px; margin-top: 2rem;">
+                    <div style="margin-bottom: 2rem;">
+                        <input type="text" placeholder="NAME / BRAND" style="width: 100%; background: none; border: none; border-bottom: 1px solid var(--border); color: #fff; padding: 20px 0; font-family: var(--font-head); font-size: 1.5rem;" required>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <input type="email" placeholder="EMAIL" style="width: 100%; background: none; border: none; border-bottom: 1px solid var(--border); color: #fff; padding: 20px 0; font-family: var(--font-head); font-size: 1.5rem;" required>
+                    </div>
+                    <div style="margin-bottom: 4rem;">
+                        <textarea placeholder="THE VISION" style="width: 100%; background: none; border: none; border-bottom: 1px solid var(--border); color: #fff; padding: 20px 0; font-family: var(--font-head); font-size: 1.5rem; height: 100px; resize: none;" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-premium" style="width: 100%; cursor: pointer;">TRANSMIT VISION</button>
+                </form>
+
+                <div id="success-ritual" style="display: none; text-align: center; padding: 5rem 0;">
+                    <h2 style="font-family: var(--font-head); font-size: 4rem; color: var(--crimson-bright);">VISION <br> TRANSMITTED.</h2>
+                    <p style="margin-top: 2rem; color: var(--text-dim);">The Pigeon is in flight. Expect a response within 24 hours.</p>
+                </div>
+            </div>
+
+            <div class="contact-meta">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/thefamepigeon/" target="_blank" class="interactive-item">INSTAGRAM</a>
+                    <a href="tel:+918209389646" class="interactive-item">WHATSAPP</a>
+                </div>
+                <div style="text-align: right;">
+                    <p style="color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.3em; margin-bottom: 1rem;">BASED IN JODHPUR / SERVING GLOBALLY</p>
+                    <p style="opacity: 0.2; font-size: 0.6rem;">© 2025 THE FAME PIGEON. ALL RIGHTS RESERVED.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Contact Ritual Logic
+        const trigger = document.getElementById('ritual-trigger');
+        const form = document.getElementById('contact-form');
+        const success = document.getElementById('success-ritual');
+
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            gsap.to(trigger, {
+                opacity: 0,
+                y: -50,
+                duration: 0.8,
+                onComplete: () => {
+                    trigger.style.display = 'none';
+                    form.style.display = 'block';
+                    gsap.from(form, { opacity: 0, y: 50, duration: 1 });
+                }
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            gsap.to(form, {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.8,
+                onComplete: () => {
+                    form.style.display = 'none';
+                    success.style.display = 'block';
+                    gsap.from(success, { opacity: 0, scale: 1.1, duration: 1.5, ease: "expo.out" });
+                }
+            });
+        });
+
+        gsap.from(".contact-cta", {
+            opacity: 0,
+            x: -100,
+            duration: 1.5,
+            ease: "expo.out"
+        });
+    </script>
+</body>
+</html>

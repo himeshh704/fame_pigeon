@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capabilities | The Fame Pigeon</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .service-bento {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+            margin-top: 5rem;
+        }
+        .bento-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.5s var(--ease-in-out);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        .bento-card:hover { 
+            border-color: var(--crimson); 
+            background: rgba(155, 0, 0, 0.05);
+            transform: translateY(-10px);
+        }
+        .bento-card h3 {
+            font-family: var(--font-head);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #fff;
+            line-height: 1;
+        }
+        .bento-card p {
+            font-weight: 200;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+        .bento-icon {
+            width: 50px; height: 50px; margin-bottom: 3rem;
+            stroke: var(--crimson-bright);
+        }
+
+        /* Span classes */
+        .span-12 { grid-column: span 12; }
+        .span-8 { grid-column: span 8; }
+        .span-4 { grid-column: span 4; }
+        .span-6 { grid-column: span 6; }
+
+        @media (max-width: 900px) {
+            .bento-card { grid-column: span 12 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div id="cursor-main"></div>
+    <div id="cursor-outline"></div>
+    <div class="transition-overlay"></div>
+
+    <nav id="nav-global">
+        <a href="index.html" class="nav-brand">TFP🕊️</a>
+        <div class="nav-links-global">
+            <a href="work.html">ARSENAL</a>
+            <a href="services.html" class="active">CAPABILITIES</a>
+            <a href="about.html">IDENTITY</a>
+            <a href="contact.html">INITIALIZE</a>
+        </div>
+    </nav>
+
+    <main class="section-full">
+        <div class="container-big">
+            <div style="margin-bottom: 5rem;">
+                <span class="text-reveal" style="color: var(--crimson-bright); font-family: var(--font-head); font-weight:800; font-size: 0.8rem; letter-spacing: 0.2em;">/ CAPABILITIES</span>
+                <h1 class="text-reveal" style="font-family: var(--font-head); font-size: clamp(3rem, 10vw, 8rem); font-weight: 800; line-height: 0.9;">WE ENGINEER <br> ATTENTION.</h1>
+            </div>
+
+            <div class="service-bento">
+                <!-- Web Design (Godmode Refined) -->
+                <div class="bento-card span-12 interactive-item" style="background: rgba(155, 0, 0, 0.1); border: 2px solid var(--crimson); min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center;">
+                    <div style="position: absolute; inset: 0; background-image: radial-gradient(var(--crimson) 1px, transparent 1px); background-size: 30px 30px; opacity: 0.1;"></div>
+                    
+                    <div style="z-index: 2; padding: 2rem;">
+                        <span style="font-family: var(--font-disp); color: var(--crimson-bright); font-size: 0.8rem; letter-spacing: 0.5em; display: block; margin-bottom: 2rem;">[ DIGITAL DOMINANCE ]</span>
+                        <h3 style="color: #fff; font-size: clamp(3rem, 10vw, 6rem); line-height: 0.8; margin-bottom: 2rem;">WEB <br> EXPERIENCES</h3>
+                        <p style="color: var(--text-dim); max-width: 500px; margin: 0 auto; font-size: 1.1rem;">
+                            High-performance, cinematic agency ecosystems. We build the architecture that anchors your brand in the digital age.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Videography -->
+                <div class="bento-card span-8 interactive-item" style="background: rgba(255,255,255,0.05);">
+                    <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M23 7l-7 5 7 5V7z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <h3>VIDEOGRAPHY</h3>
+                        <p>Short-form cinematic capture designed for mobile disruption. Stopping the scroll is our religion.</p>
+                    </div>
+                </div>
+
+                <!-- Video Editing -->
+                <div class="bento-card span-4 interactive-item" style="background: rgba(255,255,255,0.05);">
+                    <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2v20m-9-9h18" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <h3>EDITING</h3>
+                        <p>High-retention, brutalist transitions and narrative precision.</p>
+                    </div>
+                </div>
+
+                <!-- Social Media Handling -->
+                <div class="bento-card span-6 interactive-item" style="background: rgba(255,255,255,0.05);">
+                    <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                    <div>
+                        <h3>STRATEGY</h3>
+                        <p>Complete social media management—ecosystem growth and community engagement.</p>
+                    </div>
+                </div>
+
+                <!-- Long-Form -->
+                <div class="bento-card span-6 interactive-item" style="background: rgba(255,255,255,0.05);">
+                    <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    <div>
+                        <h3>LONG-FORM</h3>
+                        <p>Turning interviews and vlogs into cinematic journeys. We build channels that matter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="ticker-wrap" style="margin-top: 10rem;">
+        <div class="ticker-content">
+            IMPACT &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; DISRUPTION &nbsp; / &nbsp; CINEMATIC &nbsp; / &nbsp; ARCHITECTURE &nbsp; / &nbsp; IMPACT &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; DISRUPTION &nbsp; / &nbsp; CINEMATIC &nbsp; / &nbsp; ARCHITECTURE &nbsp; / &nbsp;
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        gsap.from(".bento-card", {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: ".service-bento",
+                start: "top 80%"
+            }
+        });
+    </script>
+</body>
+</html>

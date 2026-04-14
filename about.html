@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity | The Fame Pigeon</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 10vw;
+            margin-top: 5rem;
+        }
+        .big-quote {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            color: var(--crimson-bright);
+        }
+        .identity-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 10rem;
+            border-top: 1px solid var(--border);
+            padding-top: 5rem;
+        }
+        .stat-box h4 {
+            font-family: var(--font-disp);
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: var(--crimson);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div id="cursor-main"></div>
+    <div id="cursor-outline"></div>
+    <div class="transition-overlay"></div>
+
+    <div style="position: fixed; bottom: 40px; left: 5vw; z-index: 1000; font-family: var(--font-disp); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--crimson-bright);">
+        STATUS: SYSTEM_GODMODE_ACTIVE // TFP v3.1
+    </div>
+
+    <nav id="nav-global">
+        <a href="index.html" class="nav-brand">TFP🕊️</a>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links-global">
+            <a href="work.html">ARSENAL</a>
+            <a href="services.html">CAPABILITIES</a>
+            <a href="about.html" class="active">IDENTITY</a>
+            <a href="contact.html">INITIALIZE</a>
+        </div>
+    </nav>
+
+    <main class="section-full">
+        <div class="container-big">
+            <div style="margin-bottom: 5rem;">
+                <span class="text-reveal" style="color: var(--crimson-bright); font-family: var(--font-head); font-weight:800; font-size: 0.8rem; letter-spacing: 0.2em;">/ THE IDENTITY</span>
+                <h1 class="text-reveal" style="font-family: var(--font-head); font-size: clamp(3rem, 10vw, 8rem); font-weight: 800; line-height: 0.9;">BEYOND <br> THE LENS.</h1>
+            </div>
+
+            <div class="philosophy-grid">
+                <div>
+                    <h2 class="big-quote">"WE DON'T COMPETE FOR ATTENTION. WE CONTROL IT."</h2>
+                    <p style="color: var(--text-dim); font-size: 1.1rem; line-height: 1.8; font-weight: 300;">
+                        The Fame Pigeon was founded on a single premise: Digital noise is the enemy of impact. 
+                        We exist to create the friction required to stop the infinite scroll. 
+                        Our team combines cinematic precision with data-driven retention logic to build visual systems that thrive in the mobile age.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: flex-end;">
+                     <div style="padding: 40px; border: 1px solid var(--border); background: var(--bg-darker);">
+                        <h3 style="font-family: var(--font-head); font-weight: 800; margin-bottom: 1.5rem;">OUR DNA</h3>
+                        <ul style="list-style: none; color: var(--text-dim); font-size: 0.9rem; line-height: 2.5; font-weight: 300;">
+                            <li>/ UNAPOLOGETIC DISRUPTION</li>
+                            <li>/ CINEMATIC PEDIGREE</li>
+                            <li>/ DATA-BACKED CREATIVITY</li>
+                            <li>/ BRUTALIST PRECISION</li>
+                        </ul>
+                     </div>
+                </div>
+            </div>
+
+            <div class="identity-stats">
+                <div class="stat-box">
+                    <h4>85%</h4>
+                    <p style="font-size: 0.7rem; letter-spacing: 0.2em; opacity: 0.5;">AVERAGE RETENTION RATE</p>
+                </div>
+                <div class="stat-box">
+                    <h4>500+</h4>
+                    <p style="font-size: 0.7rem; letter-spacing: 0.2em; opacity: 0.5;">STORIES TOLD</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        gsap.from(".stat-box", {
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            duration: 1.5,
+            ease: "expo.out",
+            scrollTrigger: {
+                trigger: ".identity-stats",
+                start: "top 90%"
+            }
+        });
+    </script>
+</body>
+</html>

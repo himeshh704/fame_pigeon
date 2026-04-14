@@ -1,0 +1,334 @@
+/* ═══════════════════════════════════════════════════════
+   THE FAME PIGEON | CRIMSON & NOIR DESIGN SYSTEM
+   High-Impact Agency Aesthetic | v1.0
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;600&family=Bebas+Neue&display=swap');
+
+:root {
+  --bg-dark: #050505;
+  --bg-accent: #0a0a0a;
+  --crimson: #840000;
+  --crimson-glow: rgba(132, 0, 0, 0.4);
+  --text-main: #FFFFFF;
+  --text-dim: rgba(255, 255, 255, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
+  
+  --font-head: 'Syne', sans-serif;
+  --font-disp: 'Bebas Neue', cursive;
+  --font-body: 'Inter', sans-serif;
+  
+  --container-max: 1440px;
+}
+
+/* ──────────────────────────────────────────────────────────
+   1. RESET & BASE
+   ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background: var(--bg-dark);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: var(--bg-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cinematic Grain */
+body::after {
+  content: "";
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0.04; z-index: 10000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ──────────────────────────────────────────────────────────
+   2. UTILITIES
+   ──────────────────────────────────────────────────────── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.crimson-text { color: var(--crimson); }
+.glitch-text { position: relative; display: inline-block; }
+
+.btn-premium {
+  padding: 18px 40px;
+  background: var(--crimson);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  display: inline-block;
+  border-radius: 4px;
+}
+
+.btn-premium:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px var(--crimson-glow);
+}
+
+/* ──────────────────────────────────────────────────────────
+   3. NAVIGATION
+   ──────────────────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; width: 100%;
+  padding: 30px 0; z-index: 1000;
+  transition: all 0.5s ease;
+}
+
+#nav.scrolled {
+  padding: 15px 0;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.logo {
+  font-family: var(--font-disp);
+  font-size: 2rem;
+  text-decoration: none;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex; gap: 40px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dim);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--crimson); }
+
+/* ──────────────────────────────────────────────────────────
+   4. HERO SECTION
+   ──────────────────────────────────────────────────────── */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+}
+
+.hero-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.4) contrast(1.1);
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--bg-dark), transparent);
+}
+
+.hero-tagline {
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  color: var(--crimson);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  margin-bottom: 30px;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  max-width: 500px;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+  font-weight: 300;
+}
+
+/* ──────────────────────────────────────────────────────────
+   5. IDENTITY / BRAND SYSTEMS
+   ──────────────────────────────────────────────────────── */
+.identity {
+  padding: 15rem 0;
+  background: var(--bg-dark);
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10vw;
+  align-items: center;
+}
+
+.identity-text h2 {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.identity-visual {
+  position: relative;
+}
+
+.identity-visual img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* ──────────────────────────────────────────────────────────
+   6. SERVICES
+   ──────────────────────────────────────────────────────── */
+.services {
+  padding: 10rem 0;
+}
+
+.sec-head {
+  margin-bottom: 80px;
+}
+
+.sec-head h2 {
+  font-family: var(--font-head);
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--bg-accent);
+  padding: 50px;
+  border: 1px solid var(--border);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  border-color: var(--crimson);
+  transform: translateY(-10px);
+}
+
+.service-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.service-card p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.service-num {
+  position: absolute; top: 30px; right: 30px;
+  font-family: var(--font-disp);
+  font-size: 4rem;
+  opacity: 0.05;
+}
+
+/* ──────────────────────────────────────────────────────────
+   7. PORFOLIO / ARSENAL
+   ──────────────────────────────────────────────────────── */
+.work {
+  padding: 10rem 0;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.work-item {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.work-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.work-item:hover img {
+  transform: scale(1.05);
+}
+
+.work-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  display: flex; align-items: flex-end;
+  padding: 40px;
+  opacity: 0; transition: opacity 0.4s;
+}
+
+.work-item:hover .work-overlay { opacity: 1; }
+
+/* ──────────────────────────────────────────────────────────
+   8. CONTACT
+   ──────────────────────────────────────────────────────── */
+.contact {
+  padding: 15rem 0;
+  text-align: center;
+  background: linear-gradient(to bottom, var(--bg-dark), var(--bg-accent));
+}
+
+.contact-big {
+  font-family: var(--font-head);
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  margin-bottom: 60px;
+}
+
+/* ──────────────────────────────────────────────────────────
+   RESPONSIVE
+   ──────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .identity-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal | The Fame Pigeon</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .work-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .work-row {
+            padding: 8vw 0;
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 0.5fr 2fr 1fr;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transition: padding 0.5s var(--ease-in-out);
+        }
+        .work-row:hover {
+            padding-left: 2vw;
+            background: rgba(155, 0, 0, 0.05);
+        }
+        .work-num {
+            font-family: var(--font-disp);
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+        .work-title {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 5vw, 6rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 0.8;
+            letter-spacing: -0.02em;
+        }
+        .work-cat {
+            font-family: var(--font-head);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            opacity: 0.5;
+            text-align: right;
+        }
+        .work-row::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0; width: 100%; height: 0%;
+            background: var(--crimson);
+            z-index: -1;
+            transition: height 0.5s var(--ease-in-out);
+        }
+        .work-row:hover::after { height: 100%; }
+        
+        /* Floating Preview (Pure CSS pattern) - Refined for Godmode */
+        .preview-box {
+            position: fixed;
+            width: 250px;
+            height: 350px;
+            background: var(--crimson);
+            pointer-events: none;
+            z-index: 500;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+            transition: opacity 0.4s var(--ease-in-out), transform 0.4s var(--ease-in-out);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+        .preview-box div {
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255,255,255,0.03) 15px, rgba(255,255,255,0.03) 30px);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 900px) {
+            .preview-box { display: none; }
+            .work-row { grid-template-columns: 0.2fr 1fr; gap: 20px; padding: 12vw 0; }
+            .work-cat { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="scanline"></div>
+    <div id="cursor-main"></div>
+    <div id="cursor-outline"></div>
+    <div class="transition-overlay"></div>
+    <div class="preview-box" id="work-preview"><div></div></div>
+
+    <div style="position: fixed; bottom: 40px; left: 5vw; z-index: 1000; font-family: var(--font-disp); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--crimson-bright);">
+        STATUS: SYSTEM_GODMODE_ACTIVE // TFP v3.1
+    </div>
+
+    <nav id="nav-global">
+        <a href="index.html" class="nav-brand">TFP🕊️</a>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links-global">
+            <a href="work.html" class="active">ARSENAL</a>
+            <a href="services.html">CAPABILITIES</a>
+            <a href="about.html">IDENTITY</a>
+            <a href="contact.html">INITIALIZE</a>
+        </div>
+    </nav>
+
+    <main class="section-full">
+        <div class="container-big">
+            <div style="margin-bottom: 5rem;">
+                <span style="color: var(--crimson-bright); font-family: var(--font-head); font-weight:800; font-size: 0.8rem; letter-spacing: 0.2em;">/ THE ARSENAL</span>
+                <h1 style="font-family: var(--font-head); font-size: clamp(3rem, 10vw, 8rem); font-weight: 800; line-height: 0.9;">SELECTED <br> EVIDENCE</h1>
+            </div>
+
+            <div class="work-list">
+                <a href="#" class="work-row interactive-item" data-color="#800">
+                    <span class="work-num">01</span>
+                    <span class="work-title">DARK CINEMATIC</span>
+                    <span class="work-cat">VIDEOGRAPHY / EDITING</span>
+                </a>
+                <a href="#" class="work-row interactive-item" data-color="#600">
+                    <span class="work-num">02</span>
+                    <span class="work-title">URBAN RHYTHM</span>
+                    <span class="work-cat">CONTENT STRATEGY</span>
+                </a>
+                <a href="#" class="work-row interactive-item" data-color="#400">
+                    <span class="work-num">03</span>
+                    <span class="work-title">NEON VOYAGE</span>
+                    <span class="work-cat">REELS / SHORTS</span>
+                </a>
+                <a href="#" class="work-row interactive-item" data-color="#200">
+                    <span class="work-num">04</span>
+                    <span class="work-title">MINIMAL IMPACT</span>
+                    <span class="work-cat">BRAND IDENTITY</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="global.js"></script>
+    <script>
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Preview Box Follow
+        const preview = document.getElementById('work-preview');
+        const rows = document.querySelectorAll('.work-row');
+
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                gsap.to(preview, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" });
+            });
+            row.addEventListener('mouseleave', () => {
+                gsap.to(preview, { opacity: 0, scale: 0.5, duration: 0.4, ease: "power2.in" });
+            });
+            row.addEventListener('mousemove', (e) => {
+                gsap.to(preview, {
+                    x: e.clientX + 20,
+                    y: e.clientY + 20,
+                    duration: 0.4,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
